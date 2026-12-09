@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radcube | European radler. Californian orange. In a cube.</title>
+  <meta name="description" content="Radcube is a California radler: half crisp lager, half sparkling California orange soda. 2.5% ABV, in a clear glass cube.">
+  <meta name="theme-color" content="#A8391A">
+  <!-- Fictional brand for a class project: keep it out of search engines. Delete this line if you want it indexed. -->
+  <meta name="robots" content="noindex">
+
+  <meta property="og:title" content="Radcube | European radler. Californian orange. In a cube.">
+  <meta property="og:description" content="Half crisp lager, half sparkling California orange soda. 2.5% ABV, in a clear glass cube.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Age gate state is decided before first paint so the page never flashes. -->
+  <script>
+    (function () {
+      var answer = null;
+      try { answer = window.localStorage.getItem("radcube-age-verified"); } catch (e) {}
+      var c = document.documentElement.classList;
+      c.add("js");
+      if (answer === "no") { c.add("gate-open", "gate-denied"); }
+      else if (answer !== "yes") { c.add("gate-open"); }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- 1. AGE GATE ======================================================= -->
+  <div class="gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate__panel">
+      <span class="logo logo--gate" role="img" aria-label="Radcube">rad<span class="logo__cube"></span></span>
+
+      <div class="gate__body">
+        <div class="gate__ask">
+          <p class="eyebrow">A 2.5% ABV California radler</p>
+          <h2 id="gate-title" class="gate__title">Are you 21 or older?</h2>
+          <p class="gate__text">Radcube contains alcohol. You must be of legal drinking age to enter.</p>
+          <div class="gate__actions">
+            <button type="button" class="btn btn--cream" data-gate="yes">Yes, I'm 21+</button>
+            <button type="button" class="btn btn--line" data-gate="no">No</button>
+          </div>
+        </div>
+
+        <div class="gate__denied" aria-live="polite">
+          <p class="eyebrow">Thanks for stopping by</p>
+          <h2 class="gate__title">Come back when you're 21.</h2>
+          <p class="gate__text">Radcube is for adults of legal drinking age. The cube will wait.</p>
+          <button type="button" class="textlink" data-gate="reset">Clicked No by mistake? Go back</button>
+        </div>
+      </div>
+
+      <p class="gate__fine">Please drink responsibly.</p>
+    </div>
+  </div>
+
+  <div class="page" id="page">
+
+    <!-- ANNOUNCEMENT BAR ================================================ -->
+    <p class="notice">
+      <a href="#events"><span id="notice-text">Golden Hour tastings start this spring</span> <span aria-hidden="true">→</span></a>
+    </p>
+
+    <!-- HEADER ========================================================== -->
+    <header class="masthead" id="masthead">
+      <div class="masthead__bar wrap">
+        <nav class="masthead__nav masthead__nav--left" aria-label="Main">
+          <a href="#product">The radler</a>
+          <a href="#find">Where to buy</a>
+          <a href="#events">Golden Hour</a>
+        </nav>
+
+        <a href="#top" class="masthead__logo" aria-label="Radcube, back to top">
+          <span class="logo" aria-hidden="true">rad<span class="logo__cube"></span></span>
+        </a>
+
+        <div class="masthead__nav masthead__nav--right">
+          <a href="#social">Social</a>
+          <a href="#find" class="btn btn--cream btn--sm">Find Radcube</a>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
+          <span class="menu-toggle__bars" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+
+      <nav class="menu" id="menu" aria-label="Mobile">
+        <div class="wrap">
+          <a href="#product">The radler</a>
+          <a href="#find">Where to buy</a>
+          <a href="#events">Golden Hour</a>
+          <a href="#social">Social</a>
+          <a href="#newsletter">Newsletter</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+
+      <!-- 2. HERO ======================================================= -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__head">
+          <div class="hero__panel">
+          <p class="eyebrow">A California radler · 2.5% ABV</p>
+          <h1 id="hero-title" class="hero__title">
+            <span>European radler.</span>
+            <span>Californian orange.</span>
+            <span>In a cube.</span>
+          </h1>
+          <div class="hero__foot">
+            <p class="hero__lede">Half crisp lager, half sparkling California orange soda, in a clear glass cube.</p>
+            <div class="hero__actions">
+              <a href="#find" class="btn btn--cream">Find Radcube</a>
+              <a href="#product" class="btn btn--line">What's inside</a>
+            </div>
+          </div>
+          </div>
+        </div>
+        <figure class="hero__media">
+          <img data-img="hero" alt="A Radcube glass cube and a poured glass of orange radler on a patio table at golden hour" width="1672" height="941" fetchpriority="high">
+        </figure>
+      </section>
+
+      <!-- 3. PRODUCT: the radler, bottle in the middle ===================== -->
+      <section class="band band--cream radler" id="product" aria-labelledby="product-title">
+        <div class="wrap">
+          <div class="radler__head">
+            <p class="eyebrow">The radler</p>
+            <h2 id="product-title" class="h2">The California radler.</h2>
+            <p class="lede">Radlers come from Europe. Ours tastes like California.</p>
+          </div>
+
+          <div class="radler__grid">
+            <ul class="radler__col">
+              <li class="feature">
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 8a16 16 0 0 0 0 32z" fill="currentColor"/></svg>
+                <h3 class="feature__title">Half and half</h3>
+                <p>Crisp lager and sparkling California orange soda, poured 50/50.</p>
+              </li>
+              <li class="feature">
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h20l-3 34H17z"/><path d="M16.6 29h14.8"/><circle cx="22" cy="23" r="1.2" fill="currentColor" stroke="none"/><circle cx="26.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <h3 class="feature__title">2.5% ABV</h3>
+                <p>About half a typical lager. Light enough for a long afternoon.</p>
+              </li>
+            </ul>
+
+            <figure class="radler__bottle">
+              <img data-img="product" alt="The Radcube bottle: a clear glass cube of orange radler with a cream rad label" width="936" height="926" loading="lazy">
+            </figure>
+
+            <ul class="radler__col">
+              <li class="feature">
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12.5"/><path d="M24 11.5v25M13.2 17.75l21.6 12.5M13.2 30.25l21.6-12.5"/></svg>
+                <h3 class="feature__title">Orange, not grapefruit</h3>
+                <p>Juicy where other radlers are bitter, smooth where they're sharp.</p>
+              </li>
+              <li class="feature">
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>
+                <h3 class="feature__title">A clear glass cube</h3>
+                <p>The orange is the label. You'll spot it across the patio.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT'S MADE (part of the product story) ======================= -->
+      <section class="made" aria-labelledby="made-title">
+        <figure class="made__media">
+          <img data-img="blend" alt="Lager and orange soda pouring into one glass at the same time, with orange slices on the table" width="1670" height="941" loading="lazy">
+        </figure>
+        <div class="wrap made__body">
+          <div class="made__panel">
+            <p class="eyebrow">How it's made</p>
+            <h2 id="made-title" class="h2">Two pours. One cube.</h2>
+            <ol class="steps">
+              <li>
+                <span class="steps__num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Crisp lager</h3>
+                  <p>A clean, light lager as the base.</p>
+                </div>
+              </li>
+              <li>
+                <span class="steps__num" aria-hidden="true">02</span>
+                <div>
+                  <h3>California orange soda</h3>
+                  <p>Sparkling and juicy, poured in equal measure.</p>
+                </div>
+              </li>
+              <li>
+                <span class="steps__num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Blended 50/50, bottled in glass</h3>
+                  <p>Mixed half and half to 2.5% ABV, then sealed in a clear glass cube.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WHERE TO FIND US ========================================== -->
+      <section class="band band--cream" id="find" aria-labelledby="find-title">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="eyebrow">Where to find us</p>
+              <h2 id="find-title" class="h2">Find the cube.</h2>
+            </div>
+            <p class="lede head__aside">On shelves and on tap in Berkeley first. Then the Bay Area, then the rest of California.</p>
+          </div>
+
+          <ol class="accounts" id="accounts-list"></ol>
+
+          <ol class="roadmap" aria-label="Where Radcube is headed">
+            <li class="is-now"><span class="roadmap__when">Now</span><span class="roadmap__where">Berkeley</span></li>
+            <li><span class="roadmap__when">Next</span><span class="roadmap__where">Bay Area</span></li>
+            <li><span class="roadmap__when">Then</span><span class="roadmap__where">California</span></li>
+          </ol>
+
+          <p class="carry">Want Radcube at your store or bar? <a href="mailto:hello@radcube.com?subject=Carrying%20Radcube">hello@radcube.com</a></p>
+        </div>
+      </section>
+
+      <!-- 5. EVENTS ===================================================== -->
+      <section class="band band--orange" id="events" aria-labelledby="events-title">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="eyebrow">Golden Hour tastings</p>
+              <h2 id="events-title" class="h2">Free tastings at sunset.</h2>
+            </div>
+            <p class="lede head__aside">Patios and rooftops around the East Bay, timed to the last hour of light. 21+ with ID.</p>
+          </div>
+          <ol class="events" id="events-list"></ol>
+        </div>
+      </section>
+
+      <!-- 6. SOCIAL ===================================================== -->
+      <section class="band band--cream social" id="social" aria-labelledby="social-title">
+        <div class="wrap head">
+          <div>
+            <p class="eyebrow">Spotted the cube?</p>
+            <h2 id="social-title" class="h2">Tag <span data-social="handle">@radcube</span></h2>
+          </div>
+          <div class="social__links">
+            <a class="btn btn--orange" data-social="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn--line" data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+        <ul class="posts" id="posts-grid"></ul>
+      </section>
+
+      <!-- 7. NEWSLETTER ================================================= -->
+      <section class="band band--rust" id="newsletter" aria-labelledby="news-title">
+        <div class="wrap newsletter">
+          <div>
+            <p class="eyebrow">The Golden Hour list</p>
+            <h2 id="news-title" class="h2">Golden hour, in your inbox.</h2>
+            <p class="lede">Tasting dates and new spots. A few emails a season.</p>
+          </div>
+          <form class="signup" id="signup" novalidate>
+            <div class="signup__fields">
+              <label for="signup-email" class="signup__label">Email address</label>
+              <div class="signup__row">
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-error signup-fine">
+                <button type="submit" class="btn btn--cream">Sign up</button>
+              </div>
+              <p class="signup__error" id="signup-error" role="alert"></p>
+              <p class="signup__fine" id="signup-fine">By signing up you confirm you're 21 or older.</p>
+            </div>
+            <div class="signup__thanks" id="signup-thanks" tabindex="-1">
+              <span class="signup__cube" aria-hidden="true"></span>
+              <div>
+                <strong>You're on the list.</strong>
+                <p>See you at golden hour.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER ======================================================= -->
+    <footer class="footer">
+      <div class="wrap footer__top">
+        <p class="footer__tag">What's that orange&nbsp;cube?</p>
+        <div class="footer__cols">
+          <div>
+            <h2>Explore</h2>
+            <a href="#product">The radler</a>
+            <a href="#find">Where to buy</a>
+            <a href="#events">Golden Hour</a>
+            <a href="#newsletter">Newsletter</a>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <a href="mailto:hello@radcube.com">hello@radcube.com</a>
+          </div>
+          <div>
+            <h2>Follow</h2>
+            <a data-social="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+            <a data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="footer__mark" aria-hidden="true"><span class="logo">rad<span class="logo__cube"></span></span></p>
+      </div>
+
+      <div class="wrap">
+        <div class="footer__legal">
+          <p class="footer__responsible">Please drink responsibly. Must be 21+.</p>
+          <p>© 2026 Radcube. All rights reserved.</p>
+          <p class="footer__note">Radcube is a fictional brand created for a UC Berkeley ENVECON 185 class project.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
