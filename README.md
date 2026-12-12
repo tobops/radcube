@@ -65,24 +65,18 @@ All other copy (headlines, the "How it is made" steps, footer) is plain text in 
 
 ## Deploy
 
-The site is static files in the repo root, so both hosts work with zero configuration.
+The site is hosted on **GitHub Pages** at <https://tobops.github.io/radcube/>, published from the `main` branch, repo root (repo *Settings → Pages*). There is no build step: GitHub serves the files as they are.
 
-**Vercel**
-1. Push this repo to GitHub.
-2. In Vercel: *Add New → Project → Import* the repo.
-3. Framework preset: **Other**. Leave build command and output directory empty. Click **Deploy**.
+Every push to `main` goes live about a minute later, so treat a push as publishing.
 
-**Netlify**
-1. *Add new site → Import an existing project →* pick the repo.
-2. Leave build command empty and set publish directory to `/` (the root). Click **Deploy**.
-3. Or skip Git: drag this whole folder onto <https://app.netlify.com/drop>.
+**After editing `css/styles.css`, `js/config.js` or `js/main.js`, change the `?v=` number** on their links near the top and bottom of `index.html` (for example to today's date). GitHub Pages lets browsers reuse files for 10 minutes, so without a new number, returning visitors can get the new page with an old stylesheet or script, which looks broken. If the page still looks old to you after a push, hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).
 
-Every push to `main` redeploys automatically. Put the resulting URL in your pitch deck.
+The URL comes from the repo name. Renaming the repo would change it, and break any links already shared.
 
 ## Notes
 
 - **Age gate:** the answer is saved in `localStorage` under `rad-age-verified` (`yes` or `no`). If storage is blocked (some private browsing modes) the gate simply asks again next visit. Choosing "No" shows an exit message with a "Go back" link in case of a misclick.
-- **Newsletter:** front-end only. It validates the email and shows a thank-you message; nothing is sent or stored. To collect real sign-ups later, Netlify Forms or a Mailchimp/ConvertKit embed are the easiest options.
+- **Newsletter:** front-end only. It validates the email and shows a thank-you message; nothing is sent or stored. To collect real sign-ups later, a Mailchimp or ConvertKit embed, or a form service such as Formspree, works on GitHub Pages.
 - **Search engines:** `index.html` includes `<meta name="robots" content="noindex">` because this is a class project. Remove that line if you want it indexed.
 - **Footer note:** the footer has a small line saying RAD is a fictional class-project brand. Keep it while the site is public.
 - **Mobile menu:** below 1024px wide the header collapses to the logo and a Menu button that opens a full-screen list of links.
