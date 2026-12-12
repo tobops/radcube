@@ -1,46 +1,47 @@
 /*
- * RADCUBE SITE CONFIG
+ * RAD SITE CONFIG
  * --------------------------------------------------------------
  * Everything you are likely to swap out lives in this one file:
  * image paths, social links, retail accounts and events.
  * Edit the values, save, redeploy. No other file needs to change.
  */
-window.RADCUBE_CONFIG = {
-  /* IMAGES: drop real files into /assets and update the paths here.
-     Any format works (.png, .jpg, .webp, .svg). */
+window.RAD_CONFIG = {
+  /* IMAGES: drop the generated files into /images with exactly these names.
+     Until a file exists, its slot shows a brand-color placeholder with the
+     expected path. Sizes and prompts for every image: IMAGES_NEEDED.md. */
   images: {
-    hero: "assets/hero_image.png",               // full-width hero photo. Wide (16:9 or 3:2) works best
-    heroFallback: "assets/hero-placeholder.svg", // shown only if the hero file is missing
-    product: "assets/radcube-bottle-cropped.png", // "The radler" section, centered. Transparent PNG, trimmed close to the bottle (original: RadCube_bottle_png.png)
-    blend: "assets/blend.png",                   // "How it's made" background. Wide, glass on the left, plain wall on the right
-    social: [                                    // social grid. Square, 6 images
-      "assets/social-1.png",
-      "assets/social-2.png",
-      "assets/social-3.png",
-      "assets/social-4.png",
-      "assets/social-5.png",
-      "assets/social-6.png"
+    hero: "images/hero-can-hand.webp",     // hero, beside the headline. Transparent cutout, 900×1599
+    product: "images/can-ice.jpg",         // "The radler" section, centered. 3:4, 1200×1600
+    made: "images/can-cutout.jpg",         // "How it is made", beside the steps. 3:4, 1200×1600
+    social: [                              // social grid. 1:1, 720×720 each, 6 images
+      "images/social-1.jpg",
+      "images/social-2.jpg",
+      "images/social-3.jpg",
+      "images/social-4.jpg",
+      "images/social-5.jpg",
+      "images/social-6.jpg"
     ]
   },
 
-  /* SOCIAL: placeholder URLs, replace with the real profiles. */
+  /* SOCIAL: the @handle shown on the page and the profile links. */
   social: {
-    handle: "@radcube",
-    instagram: "https://www.instagram.com/radcube",
-    tiktok: "https://www.tiktok.com/@radcube"
+    handle: "@RAD",
+    instagram: "https://www.instagram.com/rad",
+    tiktok: "https://www.tiktok.com/@rad"
   },
 
-  /* WHERE TO FIND US: placeholder names, replace with real accounts.
-     An even number (6 or 8) fills the two-column list neatly. */
+  /* WHERE TO FIND US: an even number fills the two-column list neatly. */
   accounts: [
-    { name: "Marigold Market",        type: "Grocery",     area: "Berkeley, Northside" },
-    { name: "Fogline Taproom",        type: "Bar",         area: "Berkeley, Downtown" },
-    { name: "Bayline Bottle Co.",     type: "Bottle shop", area: "Berkeley, Elmwood" },
-    { name: "The Citrus Room",        type: "Restaurant",  area: "Berkeley, Southside" },
-    { name: "Sunbeam Provisions",     type: "Deli",        area: "Berkeley, Gourmet Ghetto" },
-    { name: "Northside Pizza Garden", type: "Restaurant",  area: "Berkeley, Northside" },
-    { name: "Harbor Light Grocery",   type: "Grocery",     area: "Emeryville" },
-    { name: "Tidewater Beer Hall",    type: "Bar",         area: "Oakland, Temescal" }
+    { name: "Berkeley Bowl",           type: "Grocery",     area: "Berkeley" },
+    { name: "Whole Foods Market",      type: "Grocery",     area: "Bay Area" },
+    { name: "Sprouts Farmers Market",  type: "Grocery",     area: "Bay Area" },
+    { name: "Mollie Stone's",          type: "Grocery",     area: "Bay Area" },
+    { name: "BevMo!",                  type: "Bottle shop", area: "California" },
+    { name: "Total Wine & More",       type: "Bottle shop", area: "California" },
+    { name: "Ledger's Liquors",        type: "Bottle shop", area: "Berkeley" },
+    { name: "Zeitgeist",               type: "Bar",         area: "San Francisco" },
+    { name: "Biergarten",              type: "Beer garden", area: "San Francisco" },
+    { name: "Jupiter",                 type: "Beer garden", area: "Berkeley" }
   ],
 
   /* EVENTS: dates in YYYY-MM-DD format. The weekday is filled in automatically,

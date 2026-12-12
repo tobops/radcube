@@ -1,11 +1,11 @@
 (function () {
   "use strict";
 
-  var config = window.RADCUBE_CONFIG || {};
+  var config = window.RAD_CONFIG || {};
   var images = config.images || {};
   var social = config.social || {};
   var root = document.documentElement;
-  var STORAGE_KEY = "radcube-age-verified";
+  var STORAGE_KEY = "rad-age-verified";
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -29,18 +29,45 @@
     return new Date(p[0], p[1] - 1, p[2]);
   }
 
-  /* ---------- images from config (with optional fallback, e.g. heroFallback) ---------- */
+  /* ---------- image slots ----------
+     Each slot (.media) is a brand-color block with the swirl. The image loads on top;
+     if the file is not there yet, the block stays and a label shows the expected path. */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  function swirl() {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "media__swirl");
+    svg.setAttribute("viewBox", "0 0 1600 480");
+    svg.setAttribute("preserveAspectRatio", "xMidYMin slice");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var use = document.createElementNS(SVG_NS, "use");
+    use.setAttribute("href", "#rad-swirl");
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function markMissing(frame, img, src) {
+    frame.classList.add("is-missing");
+    if (frame.querySelector(".media__label")) return;
+    var w = img.getAttribute("width"), h = img.getAttribute("height");
+    var label = el("span", "media__label", (src || "no path set in js/config.js") + (w && h ? " · " + w + "×" + h : ""));
+    label.setAttribute("aria-hidden", "true");
+    frame.appendChild(label);
+  }
+
+  function loadInto(frame, img, src) {
+    if (!src) { markMissing(frame, img, src); return; }
+    img.addEventListener("load", function () {
+      frame.classList.remove("is-missing");
+      frame.classList.add("is-loaded");
+    });
+    img.addEventListener("error", function () { markMissing(frame, img, src); });
+    img.src = src;
+  }
+
   document.querySelectorAll("[data-img]").forEach(function (img) {
-    var key = img.getAttribute("data-img");
-    var fallback = images[key + "Fallback"];
-    if (fallback) {
-      img.addEventListener("error", function onErr() {
-        img.removeEventListener("error", onErr);
-        img.src = fallback;
-      });
-    }
-    if (images[key]) img.src = images[key];
-    else if (fallback) img.src = fallback;
+    loadInto(img.closest(".media") || img.parentNode, img, images[img.getAttribute("data-img")]);
   });
 
   /* ---------- social links from config ---------- */
@@ -137,7 +164,7 @@
   /* ---------- 4. accounts ---------- */
   var accountsList = document.getElementById("accounts-list");
   (config.accounts || []).forEach(function (a) {
-    var li = el("li", "account");
+    var li = el("li", "card account");
     li.appendChild(el("h3", "account__name", a.name));
     li.appendChild(el("p", "account__meta", [a.type, a.area].filter(Boolean).join(" · ")));
     accountsList.appendChild(li);
@@ -151,7 +178,7 @@
 
   events.forEach(function (ev) {
     var d = parseDate(ev.date);
-    var li = el("li", "event");
+    var li = el("li", "card event");
 
     var date = el("time", "event__date");
     date.setAttribute("datetime", ev.date);
@@ -166,7 +193,7 @@
     body.appendChild(el("p", "event__time", ev.time));
     li.appendChild(body);
 
-    var cta = el("a", "btn btn--line btn--sm event__cta", "Remind me");
+    var cta = el("a", "btn btn--secondary btn--sm event__cta", "Remind me");
     cta.href = "#newsletter";
     cta.setAttribute("aria-label", "Get a reminder for " + ev.title + " at " + ev.venue);
     li.appendChild(cta);
@@ -187,22 +214,24 @@
 
   /* ---------- 6. social posts ---------- */
   var posts = document.getElementById("posts-grid");
+  var TILE_COLORS = ["orange", "pink", "purple", "cyan", "pink", "orange"];
   (images.social || []).forEach(function (src, i) {
     var li = el("li", "post");
-    var a = el("a");
+    var a = el("a", "media ph--" + TILE_COLORS[i % TILE_COLORS.length]);
     a.href = social.instagram || "#";
     a.target = "_blank";
     a.rel = "noopener";
-    a.setAttribute("aria-label", "Radcube on Instagram, post " + (i + 1));
+    a.setAttribute("aria-label", "RAD on Instagram, post " + (i + 1));
+    a.appendChild(swirl());
     var img = el("img");
-    img.src = src;
     img.alt = "";
     img.loading = "lazy";
-    img.width = 600;
-    img.height = 600;
+    img.width = 720;
+    img.height = 720;
     a.appendChild(img);
     li.appendChild(a);
     posts.appendChild(li);
+    loadInto(a, img, src);
   });
 
   /* ---------- 7. newsletter (front end only) ---------- */

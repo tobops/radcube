@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Radcube | European radler. Californian orange. In a cube.</title>
-  <meta name="description" content="Radcube is a California radler: half crisp lager, half sparkling California orange soda. 2.5% ABV, in a clear glass cube.">
-  <meta name="theme-color" content="#A8391A">
+  <title>RAD | European radler. Californian orange. In a can.</title>
+  <meta name="description" content="RAD is a California orange radler: crisp German-style lager blended 50/50 with sparkling soda made from real California orange juice. 2.5% ABV, in a 12 oz can.">
+  <meta name="theme-color" content="#4F206B">
   <!-- Fictional brand for a class project: keep it out of search engines. Delete this line if you want it indexed. -->
   <meta name="robots" content="noindex">
 
-  <meta property="og:title" content="Radcube | European radler. Californian orange. In a cube.">
-  <meta property="og:description" content="Half crisp lager, half sparkling California orange soda. 2.5% ABV, in a clear glass cube.">
-  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:title" content="RAD | European radler. Californian orange. In a can.">
+  <meta property="og:description" content="Crisp German-style lager blended 50/50 with sparkling soda made from real California orange juice. 2.5% ABV, in a 12 oz can.">
+  <meta property="og:image" content="images/og-image.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -19,14 +19,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Age gate state is decided before first paint so the page never flashes. -->
   <script>
     (function () {
       var answer = null;
-      try { answer = window.localStorage.getItem("radcube-age-verified"); } catch (e) {}
+      try { answer = window.localStorage.getItem("rad-age-verified"); } catch (e) {}
       var c = document.documentElement.classList;
       c.add("js");
       if (answer === "no") { c.add("gate-open", "gate-denied"); }
@@ -36,43 +36,51 @@
 </head>
 <body>
 
+  <!-- Liquid-swirl artwork, drawn once and reused with <use>. Generated, not hand-edited:
+       #rad-swirl is the large swirl (transparent on top), #rad-swirl-strip the thin divider. -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="rad-swirl" viewBox="0 0 1600 480"><path fill="#D2D3D8" d="M-50 99C-42 103 -17 120 0 128C17 135 33 141 50 142C67 142 83 136 100 131C117 125 133 115 150 110C167 104 183 100 200 98C217 95 233 96 250 95C267 94 283 92 300 90C317 89 333 85 350 86C367 86 383 89 400 95C417 101 433 112 450 119C467 127 483 136 500 139C517 141 533 140 550 136C567 132 583 123 600 117C617 111 633 104 650 98C667 92 683 89 700 82C717 75 733 66 750 57C767 49 783 36 800 29C817 21 833 15 850 14C867 14 883 20 900 25C917 30 933 41 950 46C967 52 983 56 1000 59C1017 61 1033 60 1050 62C1067 63 1083 64 1100 66C1117 67 1133 71 1150 70C1167 69 1183 66 1200 61C1217 55 1233 44 1250 37C1267 30 1283 20 1300 17C1317 14 1333 16 1350 20C1367 23 1383 32 1400 39C1417 45 1433 52 1450 58C1467 64 1483 68 1500 75C1517 82 1533 90 1550 99C1567 107 1583 120 1600 127C1617 134 1642 139 1650 142V484H-50Z"/><path fill="#3BC7E1" d="M-50 182C-42 182 -17 185 0 184C17 182 33 177 50 170C67 164 83 154 100 146C117 139 133 130 150 127C167 123 183 122 200 123C217 124 233 130 250 133C267 137 283 141 300 144C317 146 333 147 350 148C367 149 383 149 400 151C417 153 433 157 450 160C467 164 483 170 500 172C517 174 533 175 550 172C567 169 583 161 600 153C617 144 633 130 650 120C667 109 683 98 700 90C717 82 733 77 750 72C767 68 783 66 800 62C817 59 833 56 850 52C867 49 883 45 900 44C917 43 933 43 950 47C967 51 983 59 1000 68C1017 76 1033 89 1050 98C1067 107 1083 116 1100 121C1117 125 1133 127 1150 127C1167 128 1183 125 1200 124C1217 123 1233 122 1250 123C1267 123 1283 125 1300 124C1317 124 1333 124 1350 122C1367 119 1383 114 1400 110C1417 105 1433 98 1450 96C1467 94 1483 93 1500 97C1517 100 1533 108 1550 116C1567 124 1583 136 1600 144C1617 153 1642 163 1650 167V484H-50Z"/><path fill="#4F206B" d="M-50 228C-42 232 -17 246 0 251C17 255 33 257 50 256C67 256 83 252 100 248C117 244 133 238 150 233C167 227 183 221 200 214C217 207 233 200 250 193C267 186 283 177 300 170C317 162 333 154 350 148C367 143 383 138 400 137C417 135 433 137 450 141C467 145 483 153 500 160C517 167 533 176 550 181C567 186 583 190 600 190C617 189 633 184 650 178C667 171 683 159 700 148C717 138 733 125 750 116C767 106 783 98 800 93C817 89 833 87 850 88C867 88 883 92 900 96C917 100 933 106 950 112C967 117 983 124 1000 130C1017 137 1033 144 1050 151C1067 159 1083 167 1100 174C1117 182 1133 190 1150 196C1167 201 1183 206 1200 207C1217 208 1233 206 1250 203C1267 199 1283 190 1300 184C1317 177 1333 168 1350 163C1367 158 1383 154 1400 154C1417 155 1433 160 1450 167C1467 173 1483 185 1500 196C1517 206 1533 219 1550 229C1567 238 1583 246 1600 251C1617 256 1642 256 1650 257V484H-50Z"/><path fill="#F44C6E" d="M-50 277C-42 276 -17 273 0 268C17 263 33 256 50 247C67 239 83 225 100 217C117 209 133 200 150 198C167 196 183 201 200 204C217 208 233 216 250 219C267 223 283 223 300 223C317 224 333 220 350 220C367 221 383 223 400 226C417 229 433 236 450 237C467 238 483 238 500 232C517 227 533 215 550 205C567 195 583 182 600 174C617 167 633 163 650 159C667 156 683 156 700 154C717 151 733 146 750 142C767 138 783 131 800 131C817 131 833 133 850 141C867 148 883 163 900 174C917 185 933 199 950 208C967 217 983 222 1000 227C1017 232 1033 234 1050 239C1067 244 1083 252 1100 259C1117 265 1133 274 1150 277C1167 280 1183 278 1200 274C1217 270 1233 259 1250 252C1267 246 1283 238 1300 235C1317 232 1333 234 1350 235C1367 236 1383 240 1400 240C1417 240 1433 237 1450 236C1467 235 1483 232 1500 234C1517 237 1533 243 1550 251C1567 258 1583 272 1600 280C1617 287 1642 293 1650 296V484H-50Z"/><path fill="#FCF8F5" d="M-50 335C-42 334 -17 334 0 329C17 325 33 317 50 309C67 300 83 289 100 279C117 269 133 258 150 249C167 240 183 232 200 226C217 220 233 216 250 213C267 211 283 211 300 212C317 212 333 215 350 218C367 221 383 225 400 228C417 232 433 236 450 238C467 241 483 244 500 245C517 247 533 247 550 246C567 245 583 243 600 241C617 238 633 233 650 229C667 225 683 219 700 214C717 210 733 205 750 202C767 200 783 198 800 198C817 199 833 202 850 207C867 212 883 221 900 230C917 239 933 251 950 261C967 272 983 285 1000 295C1017 304 1033 313 1050 319C1067 325 1083 328 1100 328C1117 328 1133 324 1150 320C1167 315 1183 306 1200 299C1217 292 1233 283 1250 277C1267 271 1283 265 1300 263C1317 261 1333 261 1350 264C1367 267 1383 273 1400 280C1417 286 1433 296 1450 304C1467 311 1483 320 1500 325C1517 331 1533 335 1550 335C1567 336 1583 334 1600 329C1617 325 1642 312 1650 308V484H-50Z"/><path fill="#FD800A" d="M-50 353C-42 352 -17 349 0 343C17 337 33 327 50 317C67 307 83 295 100 284C117 273 133 262 150 253C167 244 183 236 200 231C217 225 233 222 250 221C267 219 283 220 300 222C317 223 333 226 350 229C367 232 383 236 400 240C417 243 433 247 450 249C467 252 483 254 500 255C517 256 533 257 550 256C567 255 583 253 600 250C617 248 633 243 650 239C667 235 683 230 700 226C717 221 733 217 750 214C767 212 783 211 800 212C817 213 833 217 850 223C867 229 883 238 900 249C917 259 933 272 950 283C967 295 983 309 1000 319C1017 328 1033 338 1050 343C1067 349 1083 351 1100 350C1117 349 1133 344 1150 338C1167 333 1183 323 1200 315C1217 307 1233 297 1250 290C1267 284 1283 279 1300 277C1317 275 1333 276 1350 280C1367 284 1383 292 1400 299C1417 307 1433 317 1450 325C1467 333 1483 342 1500 346C1517 351 1533 354 1550 354C1567 353 1583 349 1600 343C1617 337 1642 321 1650 317V484H-50Z"/><path fill="#4F206B" d="M-50 321C-42 318 -17 311 0 305C17 300 33 292 50 288C67 283 83 279 100 279C117 279 133 282 150 287C167 292 183 302 200 308C217 315 233 323 250 326C267 330 283 331 300 331C317 330 333 326 350 324C367 322 383 319 400 318C417 317 433 317 450 317C467 316 483 316 500 313C517 310 533 305 550 299C567 294 583 286 600 282C617 278 633 274 650 275C667 277 683 282 700 289C717 296 733 307 750 316C767 325 783 335 800 342C817 350 833 355 850 360C867 366 883 370 900 375C917 381 933 388 950 394C967 400 983 408 1000 412C1017 416 1033 419 1050 417C1067 416 1083 409 1100 403C1117 396 1133 385 1150 377C1167 369 1183 361 1200 356C1217 352 1233 350 1250 349C1267 347 1283 348 1300 348C1317 347 1333 345 1350 344C1367 342 1383 339 1400 338C1417 337 1433 337 1450 340C1467 342 1483 349 1500 354C1517 359 1533 367 1550 370C1567 374 1583 376 1600 374C1617 372 1642 362 1650 359V484H-50Z"/><path fill="#D2D3D8" d="M-50 387C-42 387 -17 386 0 383C17 380 33 375 50 369C67 363 83 354 100 346C117 338 133 328 150 321C167 315 183 309 200 307C217 305 233 307 250 311C267 315 283 323 300 331C317 339 333 350 350 358C367 366 383 374 400 380C417 385 433 388 450 390C467 391 483 391 500 390C517 389 533 387 550 386C567 385 583 383 600 383C617 382 633 381 650 380C667 379 683 378 700 378C717 377 733 376 750 377C767 377 783 378 800 381C817 384 833 389 850 395C867 401 883 410 900 418C917 426 933 436 950 443C967 449 983 455 1000 457C1017 459 1033 457 1050 453C1067 449 1083 441 1100 433C1117 425 1133 414 1150 406C1167 398 1183 390 1200 384C1217 379 1233 376 1250 374C1267 372 1283 373 1300 374C1317 375 1333 377 1350 378C1367 379 1383 381 1400 382C1417 383 1433 383 1450 384C1467 385 1483 386 1500 386C1517 387 1533 388 1550 387C1567 387 1583 386 1600 383C1617 380 1642 371 1650 369V484H-50Z"/><path fill="#3BC7E1" d="M-50 357C-42 356 -17 354 0 353C17 353 33 350 50 352C67 354 83 358 100 364C117 371 133 382 150 389C167 396 183 404 200 408C217 411 233 411 250 412C267 412 283 410 300 411C317 411 333 413 350 414C367 415 383 418 400 417C417 416 433 412 450 408C467 404 483 396 500 392C517 389 533 386 550 386C567 387 583 393 600 397C617 401 633 408 650 412C667 415 683 417 700 420C717 423 733 425 750 430C767 435 783 443 800 450C817 457 833 467 850 472C867 477 883 480 900 479C917 479 933 473 950 469C967 465 983 459 1000 455C1017 451 1033 449 1050 445C1067 442 1083 439 1100 433C1117 427 1133 418 1150 410C1167 403 1183 392 1200 387C1217 382 1233 379 1250 379C1267 379 1283 384 1300 386C1317 388 1333 392 1350 393C1367 394 1383 393 1400 393C1417 394 1433 394 1450 396C1467 398 1483 404 1500 407C1517 411 1533 416 1550 417C1567 417 1583 414 1600 410C1617 405 1642 394 1650 391V484H-50Z"/><path fill="#FD800A" d="M-50 434C-42 434 -17 436 0 438C17 440 33 442 50 444C67 446 83 449 100 450C117 451 133 452 150 450C167 449 183 444 200 441C217 437 233 431 250 428C267 425 283 423 300 424C317 425 333 429 350 434C367 439 383 446 400 452C417 457 433 463 450 468C467 472 483 474 500 477C517 480 533 482 550 484C567 486 583 489 600 491C617 493 633 495 650 495C667 495 683 493 700 489C717 486 733 479 750 473C767 468 783 460 800 456C817 453 833 450 850 450C867 450 883 453 900 456C917 458 933 463 950 465C967 468 983 470 1000 470C1017 471 1033 470 1050 470C1067 469 1083 468 1100 468C1117 468 1133 468 1150 467C1167 466 1183 465 1200 462C1217 458 1233 453 1250 447C1267 440 1283 431 1300 425C1317 419 1333 412 1350 408C1367 405 1383 405 1400 406C1417 407 1433 412 1450 415C1467 419 1483 424 1500 427C1517 430 1533 432 1550 434C1567 436 1583 437 1600 438C1617 440 1642 443 1650 444V484H-50Z"/></symbol>
+    <symbol id="rad-swirl-strip" viewBox="0 0 1600 64"><rect width="1600" height="64" fill="#FD800A"/><path fill="#F44C6E" d="M-50 19C-42 20 -17 23 0 24C17 26 33 26 50 26C67 26 83 24 100 23C117 21 133 19 150 18C167 16 183 15 200 15C217 14 233 14 250 14C267 14 283 15 300 15C317 15 333 15 350 14C367 14 383 13 400 13C417 12 433 12 450 12C467 12 483 12 500 13C517 13 533 13 550 13C567 12 583 11 600 10C617 9 633 7 650 6C667 5 683 3 700 3C717 3 733 4 750 5C767 7 783 9 800 11C817 13 833 16 850 17C867 19 883 21 900 22C917 23 933 24 950 25C967 26 983 27 1000 27C1017 28 1033 29 1050 28C1067 28 1083 27 1100 25C1117 24 1133 21 1150 18C1167 15 1183 11 1200 8C1217 5 1233 2 1250 1C1267 -1 1283 -1 1300 -1C1317 -1 1333 -0 1350 1C1367 2 1383 3 1400 4C1417 5 1433 6 1450 8C1467 9 1483 11 1500 13C1517 14 1533 17 1550 19C1567 21 1583 23 1600 24C1617 25 1642 26 1650 26V68H-50Z"/><path fill="#4F206B" d="M-50 31C-42 32 -17 37 0 39C17 41 33 42 50 42C67 42 83 41 100 40C117 38 133 36 150 34C167 31 183 29 200 26C217 24 233 21 250 19C267 17 283 15 300 14C317 13 333 13 350 13C367 14 383 15 400 17C417 18 433 21 450 22C467 24 483 25 500 25C517 25 533 24 550 22C567 21 583 19 600 17C617 16 633 15 650 16C667 16 683 18 700 21C717 23 733 28 750 31C767 34 783 37 800 39C817 41 833 42 850 42C867 42 883 41 900 40C917 38 933 36 950 34C967 31 983 29 1000 26C1017 24 1033 21 1050 19C1067 17 1083 15 1100 14C1117 13 1133 13 1150 13C1167 14 1183 15 1200 17C1217 18 1233 21 1250 22C1267 24 1283 25 1300 25C1317 25 1333 24 1350 23C1367 21 1383 19 1400 18C1417 16 1433 15 1450 16C1467 16 1483 18 1500 21C1517 23 1533 28 1550 31C1567 34 1583 37 1600 39C1617 41 1642 42 1650 42V68H-50Z"/><path fill="#FCF8F5" d="M-50 50C-42 49 -17 48 0 46C17 45 33 42 50 40C67 37 83 34 100 32C117 30 133 27 150 26C167 25 183 24 200 24C217 24 233 25 250 26C267 27 283 28 300 29C317 31 333 32 350 33C367 33 383 34 400 34C417 34 433 33 450 33C467 33 483 32 500 32C517 32 533 33 550 33C567 34 583 34 600 35C617 36 633 37 650 37C667 38 683 39 700 39C717 40 733 40 750 40C767 41 783 41 800 42C817 43 833 43 850 44C867 44 883 45 900 45C917 45 933 44 950 43C967 42 983 40 1000 38C1017 36 1033 32 1050 30C1067 27 1083 24 1100 22C1117 20 1133 18 1150 17C1167 17 1183 17 1200 18C1217 19 1233 21 1250 23C1267 25 1283 28 1300 31C1317 33 1333 36 1350 38C1367 40 1383 42 1400 43C1417 45 1433 46 1450 47C1467 48 1483 49 1500 50C1517 50 1533 50 1550 49C1567 49 1583 48 1600 46C1617 45 1642 41 1650 40V68H-50Z"/><path fill="#3BC7E1" d="M-50 52C-42 51 -17 50 0 48C17 46 33 44 50 41C67 39 83 36 100 34C117 31 133 29 150 28C167 27 183 26 200 27C217 27 233 28 250 29C267 30 283 32 300 33C317 34 333 35 350 36C367 37 383 37 400 37C417 37 433 36 450 36C467 36 483 36 500 36C517 36 533 36 550 37C567 37 583 38 600 39C617 40 633 40 650 41C667 42 683 42 700 43C717 43 733 43 750 44C767 44 783 45 800 45C817 46 833 46 850 47C867 47 883 48 900 47C917 47 933 47 950 45C967 44 983 42 1000 39C1017 37 1033 34 1050 31C1067 28 1083 25 1100 24C1117 22 1133 20 1150 20C1167 20 1183 21 1200 22C1217 23 1233 25 1250 28C1267 30 1283 33 1300 35C1317 38 1333 40 1350 42C1367 44 1383 46 1400 47C1417 49 1433 50 1450 51C1467 52 1483 53 1500 53C1517 53 1533 53 1550 52C1567 51 1583 50 1600 48C1617 46 1642 42 1650 41V68H-50Z"/><path fill="#D2D3D8" d="M-50 50C-42 49 -17 47 0 47C17 47 33 47 50 47C67 47 83 47 100 47C117 47 133 47 150 47C167 48 183 48 200 48C217 48 233 49 250 49C267 49 283 50 300 50C317 49 333 49 350 48C367 48 383 47 400 47C417 47 433 48 450 49C467 51 483 53 500 56C517 58 533 61 550 63C567 65 583 66 600 66C617 66 633 64 650 63C667 61 683 58 700 56C717 53 733 51 750 49C767 48 783 47 800 47C817 47 833 47 850 47C867 47 883 47 900 47C917 47 933 47 950 47C967 48 983 48 1000 48C1017 48 1033 49 1050 49C1067 49 1083 50 1100 50C1117 49 1133 49 1150 48C1167 48 1183 47 1200 47C1217 47 1233 48 1250 49C1267 51 1283 53 1300 56C1317 58 1333 61 1350 63C1367 65 1383 66 1400 66C1417 66 1433 64 1450 63C1467 61 1483 58 1500 56C1517 53 1533 51 1550 49C1567 48 1583 47 1600 47C1617 47 1642 47 1650 47V68H-50Z"/></symbol>
+  </svg>
+
   <!-- 1. AGE GATE ======================================================= -->
-  <div class="gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate band--purple" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate__panel">
-      <span class="logo logo--gate" role="img" aria-label="Radcube">rad<span class="logo__cube"></span></span>
+      <span class="logo logo--gate">RAD</span>
 
       <div class="gate__body">
         <div class="gate__ask">
           <p class="eyebrow">A 2.5% ABV California radler</p>
           <h2 id="gate-title" class="gate__title">Are you 21 or older?</h2>
-          <p class="gate__text">Radcube contains alcohol. You must be of legal drinking age to enter.</p>
+          <p class="gate__text">RAD contains alcohol. You must be of legal drinking age to enter.</p>
           <div class="gate__actions">
-            <button type="button" class="btn btn--cream" data-gate="yes">Yes, I'm 21+</button>
-            <button type="button" class="btn btn--line" data-gate="no">No</button>
+            <button type="button" class="btn btn--primary" data-gate="yes">Yes, I am 21+</button>
+            <button type="button" class="btn btn--secondary" data-gate="no">No</button>
           </div>
         </div>
 
         <div class="gate__denied" aria-live="polite">
           <p class="eyebrow">Thanks for stopping by</p>
-          <h2 class="gate__title">Come back when you're 21.</h2>
-          <p class="gate__text">Radcube is for adults of legal drinking age. The cube will wait.</p>
+          <h2 class="gate__title">Come back when you are 21.</h2>
+          <p class="gate__text">RAD is for adults of legal drinking age. The can will wait.</p>
           <button type="button" class="textlink" data-gate="reset">Clicked No by mistake? Go back</button>
         </div>
       </div>
 
       <p class="gate__fine">Please drink responsibly.</p>
     </div>
+    <svg class="gate__swirl" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><use href="#rad-swirl"/></svg>
   </div>
 
   <div class="page" id="page">
 
     <!-- ANNOUNCEMENT BAR ================================================ -->
-    <p class="notice">
+    <p class="notice band--purple">
       <a href="#events"><span id="notice-text">Golden Hour tastings start this spring</span> <span aria-hidden="true">→</span></a>
     </p>
 
     <!-- HEADER ========================================================== -->
-    <header class="masthead" id="masthead">
+    <header class="masthead band--cream" id="masthead">
       <div class="masthead__bar wrap">
         <nav class="masthead__nav masthead__nav--left" aria-label="Main">
           <a href="#product">The radler</a>
@@ -80,13 +88,13 @@
           <a href="#events">Golden Hour</a>
         </nav>
 
-        <a href="#top" class="masthead__logo" aria-label="Radcube, back to top">
-          <span class="logo" aria-hidden="true">rad<span class="logo__cube"></span></span>
+        <a href="#top" class="masthead__logo" aria-label="RAD, back to top">
+          <span class="logo" aria-hidden="true">RAD</span>
         </a>
 
         <div class="masthead__nav masthead__nav--right">
           <a href="#social">Social</a>
-          <a href="#find" class="btn btn--cream btn--sm">Find Radcube</a>
+          <a href="#find" class="btn btn--primary btn--sm">Find RAD</a>
         </div>
 
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
@@ -95,7 +103,7 @@
         </button>
       </div>
 
-      <nav class="menu" id="menu" aria-label="Mobile">
+      <nav class="menu band--purple" id="menu" aria-label="Mobile">
         <div class="wrap">
           <a href="#product">The radler</a>
           <a href="#find">Where to buy</a>
@@ -109,30 +117,32 @@
     <main id="top">
 
       <!-- 2. HERO ======================================================= -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero__head">
+      <section class="hero band--cyan" aria-labelledby="hero-title">
+        <svg class="hero__swirl" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><use href="#rad-swirl"/></svg>
+        <div class="wrap hero__inner">
           <div class="hero__panel">
-          <p class="eyebrow">A California radler · 2.5% ABV</p>
-          <h1 id="hero-title" class="hero__title">
-            <span>European radler.</span>
-            <span>Californian orange.</span>
-            <span>In a cube.</span>
-          </h1>
-          <div class="hero__foot">
-            <p class="hero__lede">Half crisp lager, half sparkling California orange soda, in a clear glass cube.</p>
+            <p class="eyebrow">A California radler · 2.5% ABV</p>
+            <h1 id="hero-title" class="hero__title">
+              <span>European radler.</span>
+              <span>Californian orange.</span>
+              <span>In a can.</span>
+            </h1>
+            <p class="hero__lede">Crisp German-style lager blended 50/50 with sparkling soda made from real California orange juice. 2.5% ABV.</p>
             <div class="hero__actions">
-              <a href="#find" class="btn btn--cream">Find Radcube</a>
-              <a href="#product" class="btn btn--line">What's inside</a>
+              <a href="#find" class="btn btn--primary">Find RAD</a>
+              <a href="#product" class="btn btn--secondary">What is inside</a>
             </div>
           </div>
-          </div>
+
+          <!-- Image slot: images/hero-can-hand.webp (transparent cutout, 900×1599). See IMAGES_NEEDED.md -->
+          <figure class="media media--hero media--cutout ph--orange">
+            <svg class="media__swirl" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><use href="#rad-swirl"/></svg>
+            <img data-img="hero" alt="A hand holding up a cold RAD can" width="900" height="1599" fetchpriority="high">
+          </figure>
         </div>
-        <figure class="hero__media">
-          <img data-img="hero" alt="A Radcube glass cube and a poured glass of orange radler on a patio table at golden hour" width="1672" height="941" fetchpriority="high">
-        </figure>
       </section>
 
-      <!-- 3. PRODUCT: the radler, bottle in the middle ===================== -->
+      <!-- 3. PRODUCT: the radler, can in the middle ======================= -->
       <section class="band band--cream radler" id="product" aria-labelledby="product-title">
         <div class="wrap">
           <div class="radler__head">
@@ -146,64 +156,71 @@
               <li class="feature">
                 <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 8a16 16 0 0 0 0 32z" fill="currentColor"/></svg>
                 <h3 class="feature__title">Half and half</h3>
-                <p>Crisp lager and sparkling California orange soda, poured 50/50.</p>
+                <p>Lager and orange soda, blended 50/50.</p>
               </li>
               <li class="feature">
-                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h20l-3 34H17z"/><path d="M16.6 29h14.8"/><circle cx="22" cy="23" r="1.2" fill="currentColor" stroke="none"/><circle cx="26.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5"/></svg>
                 <h3 class="feature__title">2.5% ABV</h3>
-                <p>About half a typical lager. Light enough for a long afternoon.</p>
+                <p>Light enough for a whole afternoon outside.</p>
               </li>
             </ul>
 
-            <figure class="radler__bottle">
-              <img data-img="product" alt="The Radcube bottle: a clear glass cube of orange radler with a cream rad label" width="936" height="926" loading="lazy">
+            <!-- Image slot: images/can-ice.jpg (3:4, 1200×1600). See IMAGES_NEEDED.md -->
+            <figure class="media media--can ph--pink radler__can">
+              <svg class="media__swirl" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><use href="#rad-swirl"/></svg>
+              <img data-img="product" alt="RAD cans chilling in a pile of ice cubes" width="1200" height="1600" loading="lazy">
             </figure>
 
             <ul class="radler__col">
               <li class="feature">
                 <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12.5"/><path d="M24 11.5v25M13.2 17.75l21.6 12.5M13.2 30.25l21.6-12.5"/></svg>
                 <h3 class="feature__title">Orange, not grapefruit</h3>
-                <p>Juicy where other radlers are bitter, smooth where they're sharp.</p>
+                <p>Built around real California Valencia orange juice.</p>
               </li>
               <li class="feature">
-                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg>
-                <h3 class="feature__title">A clear glass cube</h3>
-                <p>The orange is the label. You'll spot it across the patio.</p>
+                <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6h14l3 5v26l-3 5H17l-3-5V11z"/><path d="M14 11h20M14 37h20"/><path d="M20 22c2.7-2.2 5.3 2.2 8 0M20 28c2.7-2.2 5.3 2.2 8 0"/></svg>
+                <h3 class="feature__title">12 oz can</h3>
+                <p>Cold fast, easy to carry, recyclable.</p>
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- HOW IT'S MADE (part of the product story) ======================= -->
-      <section class="made" aria-labelledby="made-title">
-        <figure class="made__media">
-          <img data-img="blend" alt="Lager and orange soda pouring into one glass at the same time, with orange slices on the table" width="1670" height="941" loading="lazy">
-        </figure>
-        <div class="wrap made__body">
+      <svg class="swirl-strip" viewBox="0 0 1600 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#rad-swirl-strip"/></svg>
+
+      <!-- HOW IT IS MADE (part of the product story) ====================== -->
+      <section class="band band--purple made" aria-labelledby="made-title">
+        <div class="wrap made__inner">
+          <!-- Image slot: images/can-cutout.jpg (3:4, 1200×1600). See IMAGES_NEEDED.md -->
+          <figure class="media media--made ph--cyan">
+            <svg class="media__swirl" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><use href="#rad-swirl"/></svg>
+            <img data-img="made" alt="Two hands cracking open a cold RAD can, with orange radler splashing out against a blue sky" width="1200" height="1600" loading="lazy">
+          </figure>
+
           <div class="made__panel">
-            <p class="eyebrow">How it's made</p>
-            <h2 id="made-title" class="h2">Two pours. One cube.</h2>
+            <p class="eyebrow">How it is made</p>
+            <h2 id="made-title" class="h2">Two pours. One can.</h2>
             <ol class="steps">
               <li>
                 <span class="steps__num" aria-hidden="true">01</span>
                 <div>
                   <h3>Crisp lager</h3>
-                  <p>A clean, light lager as the base.</p>
+                  <p>A clean, light German-style lager as the base.</p>
                 </div>
               </li>
               <li>
                 <span class="steps__num" aria-hidden="true">02</span>
                 <div>
                   <h3>California orange soda</h3>
-                  <p>Sparkling and juicy, poured in equal measure.</p>
+                  <p>Sparkling soda made from real California orange juice, poured in equal measure.</p>
                 </div>
               </li>
               <li>
                 <span class="steps__num" aria-hidden="true">03</span>
                 <div>
-                  <h3>Blended 50/50, bottled in glass</h3>
-                  <p>Mixed half and half to 2.5% ABV, then sealed in a clear glass cube.</p>
+                  <h3>Blended, pasteurized and canned in Berkeley</h3>
+                  <p>Mixed half and half to 2.5% ABV, then sealed in a 12 oz can.</p>
                 </div>
               </li>
             </ol>
@@ -217,20 +234,19 @@
           <div class="head">
             <div>
               <p class="eyebrow">Where to find us</p>
-              <h2 id="find-title" class="h2">Find the cube.</h2>
+              <h2 id="find-title" class="h2">Find a can.</h2>
             </div>
             <p class="lede head__aside">On shelves and on tap in Berkeley first. Then the Bay Area, then the rest of California.</p>
           </div>
 
           <ol class="accounts" id="accounts-list"></ol>
 
-          <ol class="roadmap" aria-label="Where Radcube is headed">
+          <ol class="roadmap" aria-label="Where RAD is headed">
             <li class="is-now"><span class="roadmap__when">Now</span><span class="roadmap__where">Berkeley</span></li>
             <li><span class="roadmap__when">Next</span><span class="roadmap__where">Bay Area</span></li>
             <li><span class="roadmap__when">Then</span><span class="roadmap__where">California</span></li>
           </ol>
 
-          <p class="carry">Want Radcube at your store or bar? <a href="mailto:hello@radcube.com?subject=Carrying%20Radcube">hello@radcube.com</a></p>
         </div>
       </section>
 
@@ -248,43 +264,46 @@
         </div>
       </section>
 
+      <svg class="swirl-strip" viewBox="0 0 1600 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#rad-swirl-strip"/></svg>
+
       <!-- 6. SOCIAL ===================================================== -->
       <section class="band band--cream social" id="social" aria-labelledby="social-title">
         <div class="wrap head">
           <div>
-            <p class="eyebrow">Spotted the cube?</p>
-            <h2 id="social-title" class="h2">Tag <span data-social="handle">@radcube</span></h2>
+            <p class="eyebrow">Spotted a RAD can?</p>
+            <h2 id="social-title" class="h2">Tag <span data-social="handle">@RAD</span></h2>
           </div>
           <div class="social__links">
-            <a class="btn btn--orange" data-social="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
-            <a class="btn btn--line" data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
+            <a class="btn btn--primary" data-social="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn--secondary" data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
           </div>
         </div>
+        <!-- Image slots: images/social-1.jpg … social-6.jpg (1:1, 720×720), set in js/config.js -->
         <ul class="posts" id="posts-grid"></ul>
       </section>
 
       <!-- 7. NEWSLETTER ================================================= -->
-      <section class="band band--rust" id="newsletter" aria-labelledby="news-title">
+      <section class="band band--cyan" id="newsletter" aria-labelledby="news-title">
         <div class="wrap newsletter">
           <div>
             <p class="eyebrow">The Golden Hour list</p>
             <h2 id="news-title" class="h2">Golden hour, in your inbox.</h2>
             <p class="lede">Tasting dates and new spots. A few emails a season.</p>
           </div>
-          <form class="signup" id="signup" novalidate>
+          <form class="signup card" id="signup" novalidate>
             <div class="signup__fields">
               <label for="signup-email" class="signup__label">Email address</label>
               <div class="signup__row">
                 <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-error signup-fine">
-                <button type="submit" class="btn btn--cream">Sign up</button>
+                <button type="submit" class="btn btn--primary">Sign up</button>
               </div>
               <p class="signup__error" id="signup-error" role="alert"></p>
-              <p class="signup__fine" id="signup-fine">By signing up you confirm you're 21 or older.</p>
+              <p class="signup__fine" id="signup-fine">By signing up you confirm you are 21 or older.</p>
             </div>
             <div class="signup__thanks" id="signup-thanks" tabindex="-1">
-              <span class="signup__cube" aria-hidden="true"></span>
+              <span class="signup__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               <div>
-                <strong>You're on the list.</strong>
+                <strong>You are on the list.</strong>
                 <p>See you at golden hour.</p>
               </div>
             </div>
@@ -293,10 +312,12 @@
       </section>
     </main>
 
+    <svg class="swirl-strip" viewBox="0 0 1600 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#rad-swirl-strip"/></svg>
+
     <!-- 8. FOOTER ======================================================= -->
-    <footer class="footer">
+    <footer class="footer band--purple">
       <div class="wrap footer__top">
-        <p class="footer__tag">What's that orange&nbsp;cube?</p>
+        <p class="footer__tag">What is that orange&nbsp;can?</p>
         <div class="footer__cols">
           <div>
             <h2>Explore</h2>
@@ -306,26 +327,22 @@
             <a href="#newsletter">Newsletter</a>
           </div>
           <div>
-            <h2>Contact</h2>
-            <a href="mailto:hello@radcube.com">hello@radcube.com</a>
-          </div>
-          <div>
             <h2>Follow</h2>
-            <a data-social="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
-            <a data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok</a>
+            <a data-social="instagram" href="#" target="_blank" rel="noopener">Instagram <span data-social="handle">@RAD</span></a>
+            <a data-social="tiktok" href="#" target="_blank" rel="noopener">TikTok <span data-social="handle">@RAD</span></a>
           </div>
         </div>
       </div>
 
       <div class="wrap">
-        <p class="footer__mark" aria-hidden="true"><span class="logo">rad<span class="logo__cube"></span></span></p>
+        <p class="footer__mark" aria-hidden="true"><span class="logo">RAD</span></p>
       </div>
 
       <div class="wrap">
         <div class="footer__legal">
-          <p class="footer__responsible">Please drink responsibly. Must be 21+.</p>
-          <p>© 2026 Radcube. All rights reserved.</p>
-          <p class="footer__note">Radcube is a fictional brand created for a UC Berkeley ENVECON 185 class project.</p>
+          <p class="footer__responsible">RAD California Orange Radler · 2.5% ABV · Brewed and canned by Golden Finch Brewing Co., Berkeley, CA · Please drink responsibly.</p>
+          <p>© 2026 RAD. All rights reserved.</p>
+          <p class="footer__note">RAD is a fictional brand created for a UC Berkeley ENVECON 185 class project.</p>
         </div>
       </div>
     </footer>
